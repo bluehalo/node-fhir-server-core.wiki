@@ -38,6 +38,30 @@ fhirServerCore(config).then(server => {
 
 ## Profile Configuration
 
+### Supported Profiles
+
+We support the following profiles. The `profile_name` can be substituted anywhere in this document you see `profile_name` and the `profile_key` is the property you use in the profiles config object.
+
+| profile_name         | profile_key            |
+|----------------------|------------------------|
+| AllergyIntolerance   | `allergyintolerance`   |
+| CarePlan             | `careplan`             |
+| CareTeam             | `careteam`             |
+| Condition            | `condition`            |
+| Device               | `device`               |
+| DiagnosticReport     | `diagnosticreport`     |
+| Goal                 | `goal`                 |
+| Immunization         | `immunization`         |
+| Location             | `location`             |
+| Medication           | `medication`           |
+| MedicationRequest    | `medicationrequest`    |
+| MedicationStatement  | `medicationstatement`  |
+| Observation          | `observation`          |
+| Organization         | `organization`         |
+| Patient              | `patient`              |
+| Practitioner         | `practitioner`         |
+| Procedure            | `procedure`            |
+
 Profiles have the following configuration options:
 
 #### `service`
@@ -90,30 +114,30 @@ module.exports.getCount = (req, logger, context) => new Promise((resolve, reject
 });
 ```
 
-#### `get<profile>`
+#### `get<profile_name>`
 
 - **Description:** Get the resource given one of several valid argument(s) and/or  combination(s) of arguments in the req.query.
 - **Return:** `Promise.<object, Error>`
-- **Routes:** Enables `/[version]/<profile>` via GET and `/[version]/<profile>/_search` via POST
+- **Routes:** Enables `/[version]/[profile_name]` via GET and `/[version]/[profile_name]/_search` via POST
 - **Example:**
 ```javascript
-module.exports.getObservation = (req, logger, context) => new Promise((resolve, reject) => {
+module.exports.getPatient = (req, logger, context) => new Promise((resolve, reject) => {
 	let query = buildQuery(req.query);
-	db.observations.find(query, (err, observations) => {
+	db.patients.find(query, (err, patients) => {
 		if (err) {
-			logger.error('Error with Observation.getObservation');
+			logger.error('Error with Patient.getPatient');
 			return reject(err);
 		}
-		return resolve(observations);
+		return resolve(patients);
 	});
 });
 ```
 
-#### `get<profile>ById`
+#### `get<profile_name>ById`
 
 - **Description:** Get the patient given an id in the req.params.
 - **Return:** `Promise.<object, Error>`
-- **Routes:** Enables `[version]/<profile>/:id` via GET
+- **Routes:** Enables `[version]/[profile_name]/:id` via GET
 - **Example:**
 ```javascript
 // In patient service
