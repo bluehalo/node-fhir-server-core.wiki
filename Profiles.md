@@ -6,7 +6,7 @@ We are currently focused on being fully compliant with the [US Core](https://www
 
 Supporting a profile in your application using [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/) is very easy. We take care of a lot of the hard work for you like defining arguments, sanitizing arguments, checking scopes, token and user validation, defining routes, and converting the data into compliant US Core resources. All profiles are opt-in only and to tell the core server that you want to support a particular profile, you just need to provide the service that conforms to the profiles interface and the versions you intend to support. There are other configuration options available which will be covered below.
 
-Here is a simple example of setting up a config object to be used in [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/).
+Here is a simple example of setting up a config object to be used in [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/). In particular, pay attention to the profiles section in `config.js`.
 
 ```javascript
 // config.js
@@ -37,6 +37,29 @@ fhirServerCore(config).then(server => {
 ```
 
 ## Profile Configuration
+
+Profiles have the following configuration options:
+
+#### `service`
+
+- **Type:** `string|object`
+- **Description:** Path to a service module or the actual module itself (e.g. `require('path/to/service')`).
+- **Required:** `Yes`
+- **Default:** `none`
+
+#### `versions`
+
+- **Type:** `Array<string>
+- **Description:** An array of strings containing the versions you intend to support. You cannot add anything you want here, only valid versions supported in core will be used. See [`exports.VERSIONS`](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/constants.js) in the constants file.
+- **Required:** `Yes`
+- **Default:** `none`
+
+#### `corsOptions`
+
+- **Type:** `object`
+- **Description:** Set profile specific cors options. These will override the default `corsOptions` set in the server config.  Please see [https://github.com/expressjs/cors#configuration-options](https://github.com/expressjs/cors#configuration-options) for details. The `methods` configuration will not be honored if specified here. This is controlled by `@asymmetrik/node-fhir-server-core` and cannot be overridden.
+- **Required:** `No`
+- **Default:** `none`
 
 ## Profile(s) Interface
 
