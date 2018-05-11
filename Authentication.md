@@ -5,6 +5,7 @@ We are implementing Authentication based on the [SMART App Auhorization Guide](h
 Configuring the validation is simple.  In the [Config](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Config), you need to set up properties in the 'auth' segment.
 
 ```javascript
+// config.js
 {
 	auth: {
 		clientId: 'my-client-id',
