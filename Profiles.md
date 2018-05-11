@@ -1,7 +1,18 @@
 ## Overview
 
-We are currently focused on being fully compliant with the [US Core](https://www.hl7.org/fhir/us/core/) implementation of FHIR. In order to do this, we need to offer support for many resource profiles. On this WIKI page you will find all the current resource profiles we are supporting and instructions for how you can use them in an app leveraging [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/).
+We are currently focused on being fully compliant with the [US Core](https://www.hl7.org/fhir/us/core/) implementation of FHIR. In order to do this, we need to offer support for many resource profiles. On this Wiki page you will find all the current resource profiles we are supporting and instructions for how you can use them in an app leveraging [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/).
 
+## Getting Started
+
+Supporting a profile in your application using [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/) is very easy. We take care of a lot of the hard work for you like defining arguments, sanitizing arguments, checking scopes, token and user validation, defining routes, and converting the data into compliant US Core resources. All profiles are opt-in only and to tell the core server that you want to support a particular profile, you just need to provide the service that conforms to the profiles interface and the versions you intend to support. There are other configuration options available which will be covered below.
+
+## Supported Profiles
+
+## Configuration Options for a Profile
+
+## Profile(s) Interface
+
+## Profile(s) Arguments
 
 ## Additional Resources
 
