@@ -6,13 +6,41 @@ We are currently focused on being fully compliant with the [US Core](https://www
 
 Supporting a profile in your application using [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/) is very easy. We take care of a lot of the hard work for you like defining arguments, sanitizing arguments, checking scopes, token and user validation, defining routes, and converting the data into compliant US Core resources. All profiles are opt-in only and to tell the core server that you want to support a particular profile, you just need to provide the service that conforms to the profiles interface and the versions you intend to support. There are other configuration options available which will be covered below.
 
-## Supported Profiles
+Here is a simple example of setting up a config object to be used in [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/).
 
-## Configuration Options for a Profile
+```javascript
+// config.js
+const { VERSIONS } = require('@asymmetrik/node-fhir-server-core/constants');
+
+module.exports = {
+  server: {
+    port: 3000
+  },
+  profiles: {
+    // These profile keys, e.g. patient, observation, etc
+    // are defined in the Profile Configuration section below
+    patient: {
+      service: path.resolve('./src/patient/patient.service.js'),
+      versions: [ VERSIONS.STU3 ]
+    }
+  }
+};
+
+// app.js
+// Assuming you have already installed all the required dependencies
+const fhirServerCore = require('@asymmetrik/node-fhir-server-core');
+const config = require('./config');
+
+fhirServerCore(config).then(server => {
+  server.logger.verbose('Server is up and running!');
+}).catch(console.error);
+```
+
+## Profile Configuration
 
 ## Profile(s) Interface
 
-## Profile(s) Arguments
+## Profile(s) Information
 
 ## Additional Resources
 
