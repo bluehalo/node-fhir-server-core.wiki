@@ -16,6 +16,7 @@ Configuring the validation is simple.  In the [Config](https://github.com/Asymme
 		introspection_endpoint: 'https://sb-auth.smarthealthit.org/introspect',
 		issuer: 'https://sb-auth.smarthealthit.org/',
 		resourceServer: 'https://sb-auth.smarthealthit.org/',
+		service: './src/server/utils/auth.openid.service.js'
 	}
 }
 ```
@@ -75,3 +76,10 @@ Configuring the validation is simple.  In the [Config](https://github.com/Asymme
 - **Description:** The URL of the Authorization Server.  This is used to validate that the token was generated from the correct source.
 - **Required:** `Yes`
 - **Default:** `none`
+
+#### `service`
+
+- **Type:** `string
+- **Description:** The PATH of the module used to validate the access token.
+- **Required:** `Yes`
+- **Default:** `./src/server/utils/auth.openid.service.js`
