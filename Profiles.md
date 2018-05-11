@@ -63,6 +63,71 @@ Profiles have the following configuration options:
 
 ## Profile(s) Interface
 
+Currently each and every profile you intend to support, must conform to this interface. None of the profiles need extra methods at the moment but if/when they do, we will add a section to this Wiki documenting those as well on a per profile basis. The three methods that must be implemented in your service are `getCount`, `get<profile_name>`, and `get<profile_name>ById`. For example, in a patient service, you need three methods exported, `getCount`, `getPatient`, and `getPatientById`. Each method must also return a promise and will receive the following three arguments:
+
+- `req` - The request object from Express
+- `logger` - A Winston logger instance used by [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/).
+- `context` - An object containing some information that may be useful when you are performing queries.
+
+Here are some descriptions and examples of those three methods.
+
+#### `getCount`
+
+- **Description:** Return the number of resources of this type in your data store.
+- **Return:** `Promise.<number, Error>`
+- **Routes:** No specific route, this is required to support count in the capability statement under `[version]/metadata`.
+- **Example:**
+```javascript
+module.exports.getCount = (req, logger, context) => new Promise((resolve, reject) => {
+	logger.info(`Version >>> ${context.version}`);
+	db.patients.count((err, count) => {
+		if (err) {
+			logger.error('Error with Patient.getCount');
+			return reject(err);
+		}
+		return resolve(count);
+	});
+});
+```
+
+#### `get<profile>`
+
+- **Description:** Get the resource given one of several valid argument(s) and/or  combination(s) of arguments in the req.query.
+- **Return:** `Promise.<object, Error>`
+- **Routes:** Enables `/[version]/<profile>` via GET and `/[version]/<profile>/_search` via POST
+- **Example:**
+```javascript
+module.exports.getObservation = (req, logger, context) => new Promise((resolve, reject) => {
+	let query = buildQuery(req.query);
+	db.observations.find(query, (err, observations) => {
+		if (err) {
+			logger.error('Error with Observation.getObservation');
+			return reject(err);
+		}
+		return resolve(observations);
+	});
+});
+```
+
+#### `get<profile>ById`
+
+- **Description:** Get the patient given an id in the req.params.
+- **Return:** `Promise.<object, Error>`
+- **Routes:** Enables `[version]/<profile>/:id` via GET
+- **Example:**
+```javascript
+// In patient service
+module.exports.getPatientById = (req, logger, context) => new Promise((resolve, reject) => {
+	db.patients.find({ _id: req.params.id }, (err, patient) => {
+		if (err) {
+			logger.error('Error with Patient.getPatientById');
+			return reject(err);
+		}
+		return resolve(patient);
+	});
+});
+```
+
 ## Profile(s) Information
 
 ## Additional Resources
