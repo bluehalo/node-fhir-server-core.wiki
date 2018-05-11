@@ -4,7 +4,9 @@ Below are some guidelines about things you can try to do to stay as compliant an
 
 ## HTTPS Support
 
-[node-fhir-server-core](https://github.com/Asymmetrik/node-fhir-server-core) has the ability to run in both http and https mode. In order to run in https mode, you must provide a valid certificate and key. If you do this, the server will run with HSTS enabled. There are other options for running in HTTPS depending on your deployment. For example, you can run this in http mode and put an AWS Load Balancer in front of this and setup an HTTPS domain through Amazon. We aren't preventing you from running this server in http mode because we want to provide flexibility with your deployment of this server.  However, when you deploy, you really should **only** be exposing the API over HTTPS.
+[node-fhir-server-core](https://github.com/Asymmetrik/node-fhir-server-core) has the ability to run in both http and https mode. In order to run in https mode, you must provide a valid certificate and key. In https mode, the server will also have HSTS enabled.  There are other options for deploying with HTTPS.  For example, you can deploy this in http mode and put an AWS Load Balancer in front of it and setup an HTTPS domain through Amazon. 
+
+While we are not preventing you from running this server in http mode, mainly because we want to provide flexibility with your deployment, we really encourage you to **only** expose the API over HTTPS.
 
 ## Translating resources between versions
 
