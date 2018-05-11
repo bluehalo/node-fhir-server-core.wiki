@@ -152,7 +152,29 @@ module.exports.getPatientById = (req, logger, context) => new Promise((resolve, 
 });
 ```
 
-## Profile(s) Information
+## Profile(s) Arguments
+
+Consult the table below to view any and all arguments supported by individual profiles. They all support this set of [common arguments](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/common.arguments.js) as well as the ones defined in the argument files below.
+
+| Profile              | Profile Arguments            |
+|----------------------|------------------------------|
+| AllergyIntolerance   | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/allergyintolerance/allergyintolerance.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/allergyintolerance/allergyintolerance.arguments.js)|
+| CarePlan             | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/careplan/careplan.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/careplan/careplan.arguments.js)|
+| CareTeam             | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/careteam/careteam.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/careteam/careteam.arguments.js)|
+| Condition            | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/condition/condition.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/condition/condition.arguments.js)|
+| Device               | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/device/device.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/device/device.arguments.js)|
+| DiagnosticReport     | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/diagnosticreport/diagnosticreport.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/diagnosticreport/diagnosticreport.arguments.js)|
+| Goal                 | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/goal/goal.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/goal/goal.arguments.js)|
+| Immunization         | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/immunization/immunization.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/immunization/immunization.arguments.js)             |
+| Location             | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/location/location.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/location/location.arguments.js)|
+| Medication           | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/medication/medication.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/medication/medication.arguments.js)|
+| MedicationRequest    | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/medicationrequest/medicationrequest.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/medicationrequest/medicationrequest.arguments.js)|
+| MedicationStatement  | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/medicationstatement/medicationstatement.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/medicationstatement/medicationstatement.arguments.js) |
+| Observation          | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/observation/observation.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/observation/observation.arguments.js)|
+| Organization         | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/organization/organization.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/organization/organization.arguments.js)|
+| Patient              | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/patient/patient.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/patient/patient.arguments.js)| 
+| Practitioner         | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/practitioner/practitioner.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/practitioner/practitioner.arguments.js)|
+| Procedure            | [https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/procedure/procedure.arguments.js](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/server/profiles/procedure/procedure.arguments.js)   |
 
 ## Additional Resources
 
