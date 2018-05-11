@@ -2,7 +2,7 @@
 We are implementing Authentication based on the [SMART App Auhorization Guide](http://docs.smarthealthit.org/authorization/).  All resources are protected and requires a valid token.  We provide a standard OPEN ID validator that may fit most use cases.  Since not all EHR Authz servers are implemented the same, we make it easy for the implementor to pass in their own validation service specific to their EHR specification.
 
 ## Configuration
-Configuring the validation is simple.  In the [Config](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Config), you need to set up properties in the 'auth' segment.
+Configuring the validation is simple.  In the [Config](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Config), you need to set up properties in the 'auth' segment.  To specify your own validator, just override the service property with the PATH to your custom validator.
 
 ```javascript
 // config.js
