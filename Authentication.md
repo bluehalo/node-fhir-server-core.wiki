@@ -4,7 +4,8 @@ We are implementing Authentication based on the [SMART App Auhorization Guide](h
 ## Configuration
 Configuring the validation is simple.  In the [Config](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Config), you need to set up properties in the 'auth' segment.
 
-`{
+```javascript
+{
 	auth: {
 		clientId: 'my-client-id',
 		secret: 'access token secret',
@@ -17,4 +18,5 @@ Configuring the validation is simple.  In the [Config](https://github.com/Asymme
 		issuer: 'https://sb-auth.smarthealthit.org/',
 		resourceServer: 'https://sb-auth.smarthealthit.org/',
 	}
-}`
+}
+```
