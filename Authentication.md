@@ -8,8 +8,6 @@ Configuring the validation is simple.  In the [Config](https://github.com/Asymme
 // config.js
 {
 	auth: {
-		clientId: 'my-client-id',
-		secret: 'access token secret',
 		protectedResourceClientId: 'protected-resource-id',
 		protectedResourceClientSecret: 'protected-resource-secret',
 		authorization_endpoint: 'https://sb-auth.smarthealthit.org/authorize',
@@ -21,3 +19,59 @@ Configuring the validation is simple.  In the [Config](https://github.com/Asymme
 	}
 }
 ```
+
+#### `protectedResourceClientId`
+
+- **Type:** `string
+- **Description:** The client ID given when you register your resource server with the Authorization server.
+- **Required:** `Yes`
+- **Default:** `none`
+
+#### `protectedResourceClientSecret`
+
+- **Type:** `string
+- **Description:** The client secret given when you register your resource server with the Authorization server.
+- **Required:** `Yes`
+- **Default:** `none`
+
+#### `authorization_endpoint`
+
+- **Type:** `string
+- **Description:** The authorize endpoint of the Authorization server.
+- **Required:** `Yes`
+- **Default:** `none`
+
+#### `token_endpoint`
+
+- **Type:** `string
+- **Description:** The token endpoint of the Authorization server.
+- **Required:** `Yes`
+- **Default:** `none`
+
+#### `registration_endpoint`
+
+- **Type:** `string
+- **Description:** The registration endpoint of the Authorization server.  This endpoint is used to let the consumer know where they need to register to gain access to the server.
+- **Required:** `No`
+- **Default:** `none`
+
+#### `introspection_endpoint`
+
+- **Type:** `string
+- **Description:** The introspection endpoint of the Authorization server.  This endpoint is used to validate the token if available.
+- **Required:** `No`
+- **Default:** `none`
+
+#### `resourceServer`
+
+- **Type:** `string
+- **Description:** The url of this resource server.  This is used to validate that the token is granted for this server.
+- **Required:** `Yes`
+- **Default:** `none`
+
+#### `issuer`
+
+- **Type:** `string
+- **Description:** The URL of the Authorization Server.  This is used to validate that the token was generated from the correct source.
+- **Required:** `Yes`
+- **Default:** `none`
