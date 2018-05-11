@@ -7,35 +7,21 @@ We are currently focused on being fully compliant with the [US Core](https://www
 
 #### Profile Specifications
 
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-* [AllergyIntolerance]()
-
-
-| AllergyIntolerance   | `allergyintolerance`   | See [Common Methods](#common-methods) |
-| CarePlan             | `careplan`             | See [Common Methods](#common-methods) |
-| CareTeam             | `careteam`             | See [Common Methods](#common-methods) |
-| Condition            | `condition`            | See [Common Methods](#common-methods) |
-| Device               | `device`               | See [Common Methods](#common-methods) |
-| DiagnosticReport     | `diagnosticreport`     | See [Common Methods](#common-methods) |
-| Goal                 | `goal`                 | See [Common Methods](#common-methods) |
-| Immunization         | `immunization`         | See [Common Methods](#common-methods) |
-| Location             | `location`             | See [Common Methods](#common-methods) |
-| Medication           | `medication`           | See [Common Methods](#common-methods) |
-| MedicationRequest    | `medicationrequest`    | See [Common Methods](#common-methods) |
-| MedicationStatement  | `medicationstatement`  | See [Common Methods](#common-methods) |
-| Observation          | `observation`          | See [Common Methods](#common-methods) |
-| Organization         | `organization`         | See [Common Methods](#common-methods) |
-| Patient              | `patient`              | See [Common Methods](#common-methods) |
-| Practitioner         | `practitioner`         | See [Common Methods](#common-methods) |
-| Procedure            | `procedure`            | See [Common Methods](#common-methods) |
+* [AllergyIntolerance](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-allergyintolerance.html)
+* [CarePlan](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-careplan.html)
+* [CareTeam](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-careteam.html)
+* [Condition](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-condition.html)
+* [Device](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-device.html)
+* [DiagnosticReport](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-diagnosticreport.html)
+* [Goal](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-goal.html)
+* [Immunization](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-immunization.html)
+* [Location](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-location.html)
+* [Medication](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-medication.html)
+* [MedicationRequest](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-medicationrequest.html)
+* [MedicationStatement](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-medicationstatement.html)
+* [Organization](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-organization.html)
+* [Patient](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-patient.html)
+* [Practitioner](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-practitioner.html)
+* [Procedure](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-procedure.html)
+* [Results](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observationresults.html)
+* [SmokingStatus](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-smokingstatus.html)
