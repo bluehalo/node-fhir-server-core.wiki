@@ -1,5 +1,11 @@
 ## Overview
+The config drives the entire server.  We try to make it easy to adopt this solution by passing in which part of the server you want to use.  There are 3 main sections of the config.  
 
+#### Auth
+
+#### Server
+
+#### Profiles
 
 
 ## Configurations
