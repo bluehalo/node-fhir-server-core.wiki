@@ -111,6 +111,13 @@ Here is an example config with all the currently supported options. See descript
 - **Required:** true
 - **Default:** undefined
 
+#### `auth.resourceServer`
+
+- **Type:** `string`
+- **Description:** The URL of this server.  This is also the AUD of the token and is used to verify that the token is generated specifically for this server.
+- **Required:** true
+- **Default:** undefined
+
 #### `auth.jwkSet`
 
 - **Type:** `object`
