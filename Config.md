@@ -2,12 +2,13 @@
 The config drives the entire server.  We try to make it easy to adopt this solution by passing in which part of the server you want to use.  There are 3 main sections of the config.  
 
 #### Auth
-	This
+This section of the config drives the authentication layer of the server.  If the EHR Authz server provides you with an introspection endpoint, fill that into the Auth section.  The core lib comes with a common validator that utilizes the introspection endpoint to validate the token.  If the EHR Authz server does not provide an introspection endpoint, or if the common validator doesn't fit your usecase, you can write your own adaptor and hook that into the server by passing in the PATH of the validator module into the auth.service configuration.
 
 #### Server
+Server sets up the [Express](https://expressjs.com/) framework.  You can specify which port your app runs on, the cors options, and ssl support.
 
 #### Profiles
-
+This section sets up which version of the FHIR specification you want to support and which resource from that version you want to support.  You can support multiple versions.  The core library will automatically set up all of the routes and required parameters for each version and resource.
 
 ## Configurations
 Here is an example config with all the currently supported options. See descriptions below.
