@@ -1,0 +1,1 @@
+![Asymmetrik FHIR Server Architecture](https://www.asymmetrik.com/wp-content/uploads/2018/01/FHIR-Server-Architecture_Update.png)
