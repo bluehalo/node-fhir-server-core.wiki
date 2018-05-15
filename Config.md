@@ -49,6 +49,10 @@ Here is an example config with all the currently supported options. See descript
 	logging: {
 		level: 'debug'
 	},
+        events: {
+                auditEvent: service.writeAuditEventRecords,
+                provenance: service.writeProvenanceRecords,
+        },
 	profiles: {
 		dstu2: {
 			patient: {
@@ -203,18 +207,43 @@ const fhirConfig = {
 - **Required:** No
 - **Default:** `error`
 
-#### `profiles[spec][key]service`
-> Supported `spec` values at the moment are `dstu2`, with more coming soon. Supported `key` values are the config keys in the [Profiles](./#profiles) section below.
+#### `events.auditEvent`
+> Subscribe to incidents that create audit events.
 
-- **Type:** `string` | `object`
-- **Description:** Path to a service or the actual module itself. Each service must conform to the profiles requirement.
-- **Required:** Yes. You must provide a service on a profile object. There must be at least one valid profile configuration for the server to run, otherwise it will throw an error stating the profiles configuration is invalid.
+- **Type:** `function`
+- **Description:** Occasionally certain security/privacy related events occur on the server and those events need to be recorded. You can subscribe to audit events with any function that will receive an AuditEvent resource anytime these events occur. The scope of these events may increase over time so it is up to you to decide what to do with them based on their internal values.
+- **Required:** No. However we strongly advise you use this.
 - **Default:** `none`
+- **Example:**
 
-#### `profiles[spec][key]corsOptions`
-> Supported `spec` values at the moment are `dstu2`, with more coming soon. Supported `key` values are the config keys in the [Profiles](./#profiles) section below.
+```javascript
+// In config object
+{
+	events: {
+		// This function is inlined just for the example, probably better to have in a service somewhere
+		auditEvent: function (auditEventResource) {
+			// insert the resource into your DB here
+		}
+	}
+}
+```
 
-- **Type:** `object`
-- **Description:** Set profile specific cors options. These will override the default `corsOptions` set in the server config.  Please see [https://github.com/expressjs/cors#configuration-options](https://github.com/expressjs/cors#configuration-options) for details. The `methods` configuration will not be honored if specified here. This is controlled by `@asymmetrik/node-fhir-server-core` and cannot be overridden.
-- **Required:** No
+#### `events.provenance`
+> Subscribe to incidents that create provenance resources.
+
+- **Type:** `function`
+- **Description:** Provenance resources are created when a resource changes "how it came to be". This means on updates, creates, and deletes. These are useful for tracking these kinds of changes. When the server adds write support, this will be very useful. Until then, we are not emitting these events.
+- **Required:** No. However we strongly advise you use this.
 - **Default:** `none`
+- **Example:**
+
+```javascript
+// In config object
+{
+	events: {
+		provenance: function (provenanceResource) {
+			// insert the resource into your DB here
+		}
+	}
+}
+```
