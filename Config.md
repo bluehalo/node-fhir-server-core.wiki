@@ -54,20 +54,20 @@ Here is an example config with all the currently supported options. See descript
                 provenance: service.writeProvenanceRecords,
         },
 	profiles: {
-		dstu2: {
-			patient: {
-				service: './patient/patient.controller',
-				corsOptions: {
-					// Have a different max age for all the routes in the patient profile
-					maxAge: 3600
-				}
-			},
-			observation: {
-				service: require('./observation/observation.controller'),
-				corsOptions: {
-					// Disable cors on this profile, maybe this is for internal use only
-					origin: false
-				}
+		patient: {
+			service: './patient/patient.controller',
+                        versions: [ VERSIONS.STU3 ],
+			corsOptions: {
+				// Have a different max age for all the routes in the patient profile
+				maxAge: 3600
+			}
+		},
+		observation: {
+			service: require('./observation/observation.controller'),
+                        versions: [ VERSIONS.STU3 ]
+			corsOptions: {
+				// Disable cors on this profile, maybe this is for internal use only
+				origin: false
 			}
 		}
 	}
@@ -247,3 +247,6 @@ const fhirConfig = {
 	}
 }
 ```
+
+#### profiles[key]
+All profiles configurations are defined in the profiles section, [https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profiles#profile-configuration](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profiles#profile-configuration). There are also examples of them in the [Getting Started](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profiles#getting-started) section of the Profiles wiki page.
