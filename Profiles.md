@@ -10,7 +10,7 @@ Here is a simple example of setting up a config object to be used in [`node-fhir
 
 ```javascript
 // config.js
-const { VERSIONS } = require('@asymmetrik/node-fhir-server-core/constants');
+const { VERSIONS } = require('@asymmetrik/node-fhir-server-core/src/constants');
 
 module.exports = {
   server: {
