@@ -7,4 +7,6 @@
 * [Profile](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profile)
 
 
-* [Implementation with MongoDB database](https://github.com/Asymmetrik/node-fhir-server-core)
+***
+
+* [Implementation with MongoDB database](https://github.com/Asymmetrik/node-fhir-server-mongo)
