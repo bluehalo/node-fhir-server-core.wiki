@@ -83,7 +83,7 @@ Profiles have the following configuration options:
 
 ## Profile(s) Interface
 
-Each profile has a predefined set of methods it can implement. If you do not want to support a particular interaction, for example, delete, then just don't implement the delete method. Each method you implement must return a promise and will receive the following three arguments:
+Each profile has a predefined set of methods it can implement. If you do not want to support a particular interaction, for example, delete, then just don't implement the remove method. Each method you implement must return a promise and will receive the following three arguments:
 
 - `args` - An object containing all the sanitized arguments passed into the request. The arguments these contain will change based on the endpoint, e.g. create and delete have different args and search has different args between a patient and an observation. See below for more information.
 - `logger` - A Winston logger instance used by [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/).
@@ -209,7 +209,7 @@ module.exports.update = (args, logger) => new Promise((resolve, reject) => {
 });
 ```
 
-#### `delete`
+#### `remove`
 
 - **Required:** No
 - **Description:** Delete a FHIR resource.
@@ -218,7 +218,7 @@ module.exports.update = (args, logger) => new Promise((resolve, reject) => {
 - **RouteArguments:** Can receive a `version` and an `id`.
 - **Example:**
 ```javascript
-module.exports.delete = (args, logger) => new Promise((resolve, reject) => {
+module.exports.remove = (args, logger) => new Promise((resolve, reject) => {
 	let { id } = args;
 	
 	db.patients.remove({ _id: id }, (err, response) => {
