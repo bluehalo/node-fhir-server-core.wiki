@@ -11,4 +11,4 @@
 
 * [Implementation with MongoDB database](https://github.com/Asymmetrik/node-fhir-server-mongo)
 
-* [Offical HL7 FHIR Website](http://hl7.org/fhir)
+* [Offical HL7 FHIR Specifications](http://hl7.org/fhir)
