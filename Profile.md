@@ -83,26 +83,27 @@ Profiles have the following configuration options:
 
 ## Profile(s) Interface
 
-Currently each and every profile you intend to support, must conform to this interface. None of the profiles need extra methods at the moment but if/when they do, we will add a section to this Wiki documenting those as well on a per profile basis. The three methods that must be implemented in your service are `getCount`, `get<profile_name>`, and `get<profile_name>ById`. For example, in a patient service, you need three methods exported, `getCount`, `getPatient`, and `getPatientById`. Each method must also return a promise and will receive the following three arguments:
+Each profile has a predefined set of methods it can implement. If you do not want to support a particular interaction, for example, delete, then just don't implement the delete method. Each method you implement must return a promise and will receive the following three arguments:
 
-- `req` - The request object from Express
+- `args` - An object containing all the sanitized arguments passed into the request. The arguments these contain will change based on the endpoint, e.g. create and delete have different args and search has different args between a patient and an observation. See below for more information.
 - `logger` - A Winston logger instance used by [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/).
 - `context` - An object containing some information that may be useful when you are performing queries.
 
-Here are some descriptions and examples of those three methods.
+### Available Methods
 
-#### `getCount`
+#### `count`
 
+- **Required:** Yes
 - **Description:** Return the number of resources of this type in your data store.
 - **Return:** `Promise.<number, Error>`
 - **Routes:** No specific route, this is required to support count in the capability statement under `[version]/metadata`.
 - **Example:**
 ```javascript
-module.exports.getCount = (req, logger, context) => new Promise((resolve, reject) => {
-	logger.info(`Version >>> ${context.version}`);
+module.exports.count = (args, logger) => new Promise((resolve, reject) => {
+	logger.info(`Version >>> ${args.version}`);
 	db.patients.count((err, count) => {
 		if (err) {
-			logger.error('Error with Patient.getCount');
+			logger.error('Error with Patient.count');
 			return reject(err);
 		}
 		return resolve(count);
@@ -110,18 +111,20 @@ module.exports.getCount = (req, logger, context) => new Promise((resolve, reject
 });
 ```
 
-#### `get<profile_name>`
+#### `search`
 
+- **Required:** No
 - **Description:** Get the resource given one of several valid argument(s) and/or  combination(s) of arguments in the req.query.
 - **Return:** `Promise.<object, Error>`
-- **Routes:** Enables `/[version]/[profile_name]` via GET and `/[version]/[profile_name]/_search` via POST
+- **Routes:** Enables `/:version/[profile_name]` via GET and `/[version]/[profile_name]/_search` via POST
+- **RouteArguments:** Can receive a `version` and any other profile specific arguments.
 - **Example:**
 ```javascript
-module.exports.getPatient = (req, logger, context) => new Promise((resolve, reject) => {
+module.exports.search = (args, logger) => new Promise((resolve, reject) => {
 	let query = buildQuery(req.query);
 	db.patients.find(query, (err, patients) => {
 		if (err) {
-			logger.error('Error with Patient.getPatient');
+			logger.error('Error with Patient.search');
 			return reject(err);
 		}
 		return resolve(patients);
@@ -129,21 +132,108 @@ module.exports.getPatient = (req, logger, context) => new Promise((resolve, reje
 });
 ```
 
-#### `get<profile_name>ById`
+#### `searchById`
 
+- **Required:** No
 - **Description:** Get the patient given an id in the req.params.
 - **Return:** `Promise.<object, Error>`
-- **Routes:** Enables `[version]/[profile_name]/:id` via GET
+- **Routes:** Enables `:version/[profile_name]/:id` via GET
+- **RouteArguments:** Can receive a `version`, `id`, and any other profile specific arguments.
 - **Example:**
 ```javascript
 // In patient service
-module.exports.getPatientById = (req, logger, context) => new Promise((resolve, reject) => {
-	db.patients.find({ _id: req.params.id }, (err, patient) => {
+module.exports.searchById = (args, logger) => new Promise((resolve, reject) => {
+	db.patients.find({ _id: args.id }, (err, patient) => {
 		if (err) {
-			logger.error('Error with Patient.getPatientById');
+			logger.error('Error with Patient.searchById');
 			return reject(err);
 		}
 		return resolve(patient);
+	});
+});
+```
+
+#### `create`
+
+- **Required:** No
+- **Description:** Create a FHIR resource.
+- **Return:** `Promise.<{ id: string, version: string }, Error>`
+- **Routes:** Enables `/:version/[profile_name]` via POST 
+- **RouteArguments:** Can receive a `version`, `id`, and a `resource`.
+- **Example:**
+```javascript
+module.exports.create = (args, logger) => new Promise((resolve, reject) => {
+	let { id, resource } = args;
+	// This is a mongo specific thing
+	resource._id = id;
+	
+	db.patients.insert(resource, (err, response) => {
+		if (err) {
+			logger.error('Error with Patient.create');
+			return reject(err);
+		}
+		return resolve({
+			id: response._id,
+			// This is optional if you support versions
+			version: 1
+		});
+	});
+});
+```
+
+#### `update`
+
+- **Required:** No
+- **Description:** Create or update a FHIR resource.
+- **Return:** `Promise.<{ id: string, version: string }, Error>`
+- **Routes:** Enables `/:version/[profile_name]/:id` via PUT
+- **RouteArguments:** Can receive a `version`, `id`, and a `resource`.
+- **Example:**
+```javascript
+module.exports.update = (args, logger) => new Promise((resolve, reject) => {
+	let { id, resource } = args;
+	// This is a mongo specific thing
+	resource._id = id;
+	
+	db.patients.update(resource, (err, response) => {
+		if (err) {
+			logger.error('Error with Patient.update');
+			return reject(err);
+		}
+		return resolve({
+			id: response._id,
+			// This is optional if you support versions
+			version: 1
+		});
+	});
+});
+```
+
+#### `delete`
+
+- **Required:** No
+- **Description:** Delete a FHIR resource.
+- **Return:** `Promise.<object, { code: string, message: string}>`
+- **Routes:** Enables `/:version/[profile_name]/:id` via DELETE
+- **RouteArguments:** Can receive a `version` and an `id`.
+- **Example:**
+```javascript
+module.exports.delete = (args, logger) => new Promise((resolve, reject) => {
+	let { id } = args;
+	
+	db.patients.remove({ _id: id }, (err, response) => {
+		if (err) {
+			logger.error('Error with Patient.delete');
+			return reject({
+				// Must be 405 (Method Not Allowed) or 409 (Conflict)
+				// 405 if you do not want to allow the delete
+				// 409 if you can't delete because of referential
+				// integrity or some other reason
+				code: 409,
+				message: 'Patient referenced in Observations and cannot be deleted. Please delete observations first.'
+			});
+		}
+		return resolve();
 	});
 });
 ```
