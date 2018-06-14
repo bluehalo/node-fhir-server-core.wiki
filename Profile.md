@@ -10,12 +10,9 @@ Here is a simple example of setting up a config object to be used in [`node-fhir
 
 ```javascript
 // config.js
-const { VERSIONS } = require('@asymmetrik/node-fhir-server-core/src/constants');
+const { VERSIONS } = require('@asymmetrik/node-fhir-server-core').constants;
 
 module.exports = {
-  server: {
-    port: 3000
-  },
   profiles: {
     // These profile keys, e.g. patient, observation, etc
     // are defined in the Profile Configuration section below
@@ -28,12 +25,11 @@ module.exports = {
 
 // app.js
 // Assuming you have already installed all the required dependencies
-const fhirServerCore = require('@asymmetrik/node-fhir-server-core');
+const FHIRServer = require('@asymmetrik/node-fhir-server-core');
 const config = require('./config');
 
-fhirServerCore(config).then(server => {
-  server.logger.verbose('Server is up and running!');
-}).catch(console.error);
+let server = FHIRServer.initialize(config);
+server.listen(3000, () => server.logger.verbose('Server is up and running!'));
 ```
 
 ## Profile Configuration
