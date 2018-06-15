@@ -9,7 +9,7 @@ Supporting a profile in your application using [`node-fhir-server-core`](https:/
 Here is a simple example of setting up a config object to be used in [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/). In particular, pay attention to the profiles section in `config.js`.
 
 ```javascript
-// config.js
+// Add this to a config.js
 const { VERSIONS } = require('@asymmetrik/node-fhir-server-core').constants;
 
 module.exports = {
@@ -22,8 +22,10 @@ module.exports = {
     }
   }
 };
+```
 
-// app.js
+Then load your config in your `app.js` or `index.js`
+```javascript
 // Assuming you have already installed all the required dependencies
 const FHIRServer = require('@asymmetrik/node-fhir-server-core');
 const config = require('./config');
@@ -69,7 +71,7 @@ Profiles have the following configuration options:
 
 #### `versions`
 
-- **Type:** `Array<string>
+- **Type:** `Array<string>`
 - **Description:** An array of strings containing the versions you intend to support. You cannot add anything you want here, only valid versions supported in core will be used. See [`exports.VERSIONS`](https://github.com/Asymmetrik/node-fhir-server-core/blob/master/src/constants.js) in the constants file.
 - **Required:** `Yes`
 - **Default:** `none`
@@ -83,7 +85,7 @@ Profiles have the following configuration options:
 
 ## Profile(s) Interface
 
-Each profile has a predefined set of methods it can implement. If you do not want to support a particular interaction, for example, delete, then just don't implement the remove method. Each method you implement must return a promise and will receive the following three arguments:
+Each profile has a predefined set of methods it can implement. If you do not want to support a particular interaction, for example, delete, then just don't implement the remove method. Each method you implement must return a promise and will receive the following three arguments (see sample code below):
 
 - `args` - An object containing all the sanitized arguments passed into the request. The arguments these contain will change based on the endpoint, e.g. create and delete have different args and search has different args between a patient and an observation. See below for more information.
 - `logger` - A Winston logger instance used by [`node-fhir-server-core`](https://github.com/Asymmetrik/node-fhir-server-core/).
