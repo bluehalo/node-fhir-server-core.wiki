@@ -178,6 +178,7 @@ module.exports.create = (args, logger) => new Promise((resolve, reject) => {
 		return resolve({
 			id: response._id,
 			// This is optional if you support versions
+                        // The version is the version of the resource and not the FHIR version
 			version: 1
 		});
 	});
@@ -206,6 +207,7 @@ module.exports.update = (args, logger) => new Promise((resolve, reject) => {
 		return resolve({
 			id: response._id,
 			// This is optional if you support versions
+                        // The version is the version of the resource and not the FHIR version
 			version: 1
 		});
 	});
