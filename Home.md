@@ -1,10 +1,13 @@
-**Asymmetrik FHIR Server Core Wiki**
+### Welcome to the Asymmetrik FHIR Server Core Wiki
 
-* [Server Architecture](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Server-Architecture)
-* [Authentication](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Authentication)
-* [Best Practice](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Best-Practice)
-* [Configuration](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Configuration)
-* [Profile](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profile)
+This wiki contains development information for the core FHIR server. You will find documentation on topics including standing up a minimal development server, best practices for a production system, tips for handling authentication, and more. If you discover anything is missing from this Wiki or are having trouble with setting up a server, please open an [issue](https://github.com/Asymmetrik/node-fhir-server-core/issues) and add the *question* label.
+
+* Please see the [getting started guide](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Getting-Started) for installation and basic setup.
+* View the full server [configuration](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Configuration) for all options you can provide to the core FHIR server.
+* In addition to the server configuration, learn about how to add support for more [profile's](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profile) in your app.
+* You can find the overall [Server Architecture](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Server-Architecture) diagram here.
+* Read up on how to setup and integrate [Authentication](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Authentication) into your server.
+* Read about some [best practices](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Best-Practice) we have learned while developing these servers.
 
 
 ***
