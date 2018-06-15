@@ -123,7 +123,7 @@ module.exports.count = (args, logger) => new Promise((resolve, reject) => {
 - **Example:**
 ```javascript
 module.exports.search = (args, logger) => new Promise((resolve, reject) => {
-	let query = buildQuery(req.query);
+	let query = buildQuery(args);
 	db.patients.find(query, (err, patients) => {
 		if (err) {
 			logger.error('Error with Patient.search');
