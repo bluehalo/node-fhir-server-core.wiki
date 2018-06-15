@@ -98,7 +98,7 @@ Each profile has a predefined set of methods it can implement. If you do not wan
 - **Required:** Yes
 - **Description:** Return the number of resources of this type in your data store.
 - **Return:** `Promise.<number, Error>`
-- **Routes:** No specific route, this is required to support count in the capability statement under `[version]/metadata`.
+- **Routes:** No specific route, this is required to support count in the capability statement under `:base/metadata`.
 - **Example:**
 ```javascript
 module.exports.count = (args, logger) => new Promise((resolve, reject) => {
