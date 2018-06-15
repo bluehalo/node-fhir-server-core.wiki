@@ -59,8 +59,13 @@ Now that you have a profile service ready to go, let's create an app.js file whe
 const FHIRServer = require('@asymmetrik/node-fhir-server-core');
 const { VERSIONS } = FHIRServer.constants;
 
+// Here we set up our config, you can find a listing of all your options available at
+// https://github.com/Asymmetrik/node-fhir-server-core/wiki/Configuration
 const config = {
 	profiles: {
+                // See https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profile#supported-profiles
+                // for all the profiles we support and what the keys are, for the Patient profile it is
+                // patient, so we provide the service we created and the FHIR version we want it available on
 		patient: {
 			service: path.resolve('./patient.service'),
 			versions: [ VERSIONS.STU3 ]
@@ -68,9 +73,11 @@ const config = {
 	}
 };
 
+// Let's create an instance of our server, there are more advanced ways to create the server if you need
+// more flexibility, documentation for that is coming soon
 let server = FHIRServer.initialize(config);
 server.logger.info('FHIR Server successfully validated.');
-// Start our server
+// Start our server on port 3000
 server.listen(3000, () =>
 	server.logger.info('FHIR Server listening on localhost:' + 3000)
 );
