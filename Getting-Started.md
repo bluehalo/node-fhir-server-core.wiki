@@ -4,6 +4,8 @@ The core FHIR server is intended to simplify the process of standing up your own
 
 ## Creating a server
 
+### Installation
+
 **You must have Node >= 7.7 installed**.  You can use [Homebrew](https://brew.sh/) (macOS), [nvm](https://github.com/creationix/nvm#installation) (macOS/Linux), or [nvm-windows](https://github.com/coreybutler/nvm-windows#node-version-manager-nvm-for-windows) to easily install Node. If you prefer to download directly from node, you can find the [download links here](https://nodejs.org/en/).
 
 Once you have node installed, install node-fhir-server-core.
@@ -12,6 +14,8 @@ Once you have node installed, install node-fhir-server-core.
 ## Install with yarn
 yarn add git+https://github.com/Asymmetrik/node-fhir-server-core.git
 ```
+
+### Profile Setup
 
 Now that you have all of your dependencies installed, it's time to start building our server. We'll start by deciding what profiles and interactions to support. For complete documentation on profiles and how they work, please see the [Profile](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profile) wiki.
 
@@ -47,3 +51,27 @@ module.exports.searchById = (args, logger) => new Promise ((resolve, reject) => 
 });
 ```
 
+### Setting up config and starting the server
+
+Now that you have a profile service ready to go, let's create an app.js file where we can configure and start the server.
+
+```javascript
+const FHIRServer = require('@asymmetrik/node-fhir-server-core');
+const { VERSIONS } = FHIRServer.constants;
+
+const config = {
+	profiles: {
+		patient: {
+			service: path.resolve('./patient.service'),
+			versions: [ VERSIONS.STU3 ]
+		}
+	}
+};
+
+let server = FHIRServer.initialize(config);
+server.logger.info('FHIR Server successfully validated.');
+// Start our server
+server.listen(3000, () =>
+	server.logger.info('FHIR Server listening on localhost:' + 3000)
+);
+```
