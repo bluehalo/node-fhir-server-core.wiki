@@ -102,7 +102,7 @@ Each profile has a predefined set of methods it can implement. If you do not wan
 - **Example:**
 ```javascript
 module.exports.count = (args, logger) => new Promise((resolve, reject) => {
-	logger.info(`Version >>> ${args.version}`);
+	logger.info(`Version >>> ${args.base}`);
 	db.patients.count((err, count) => {
 		if (err) {
 			logger.error('Error with Patient.count');
@@ -118,8 +118,8 @@ module.exports.count = (args, logger) => new Promise((resolve, reject) => {
 - **Required:** No
 - **Description:** Get the resource given one of several valid argument(s) and/or  combination(s) of arguments in the req.query.
 - **Return:** `Promise.<object, Error>`
-- **Routes:** Enables `/:version/[profile_name]` via GET and `/[version]/[profile_name]/_search` via POST
-- **RouteArguments:** Can receive a `version` and any other profile specific arguments.
+- **Routes:** Enables `/:base/[profile_name]` via GET and `/:base/[profile_name]/_search` via POST
+- **RouteArguments:** Can receive a `base` and any other profile specific arguments.
 - **Example:**
 ```javascript
 module.exports.search = (args, logger) => new Promise((resolve, reject) => {
@@ -140,8 +140,8 @@ module.exports.search = (args, logger) => new Promise((resolve, reject) => {
 - **Required:** No
 - **Description:** Get the patient given an id in the req.params.
 - **Return:** `Promise.<object, Error>`
-- **Routes:** Enables `:version/[profile_name]/:id` via GET
-- **RouteArguments:** Can receive a `version`, `id`, and any other profile specific arguments.
+- **Routes:** Enables `:base/[profile_name]/:id` via GET
+- **RouteArguments:** Can receive a `base`, `id`, and any other profile specific arguments.
 - **Example:**
 ```javascript
 // In patient service
@@ -160,9 +160,9 @@ module.exports.searchById = (args, logger) => new Promise((resolve, reject) => {
 
 - **Required:** No
 - **Description:** Create a FHIR resource.
-- **Return:** `Promise.<{ id: string, version: string }, Error>`
-- **Routes:** Enables `/:version/[profile_name]` via POST 
-- **RouteArguments:** Can receive a `version`, `id`, and a `resource`.
+- **Return:** `Promise.<{ id: string, resource_version: string }, Error>`
+- **Routes:** Enables `/:base/[profile_name]` via POST 
+- **RouteArguments:** Can receive a `base`, `id`, and a `resource`.
 - **Example:**
 ```javascript
 module.exports.create = (args, logger) => new Promise((resolve, reject) => {
@@ -178,8 +178,7 @@ module.exports.create = (args, logger) => new Promise((resolve, reject) => {
 		return resolve({
 			id: response._id,
 			// This is optional if you support versions
-                        // The version is the version of the resource and not the FHIR version
-			version: 1
+			resource_version: 1
 		});
 	});
 });
@@ -189,9 +188,9 @@ module.exports.create = (args, logger) => new Promise((resolve, reject) => {
 
 - **Required:** No
 - **Description:** Create or update a FHIR resource.
-- **Return:** `Promise.<{ id: string, version: string }, Error>`
-- **Routes:** Enables `/:version/[profile_name]/:id` via PUT
-- **RouteArguments:** Can receive a `version`, `id`, and a `resource`.
+- **Return:** `Promise.<{ id: string, resource_version: string }, Error>`
+- **Routes:** Enables `/:base/[profile_name]/:id` via PUT
+- **RouteArguments:** Can receive a `base`, `id`, and a `resource`.
 - **Example:**
 ```javascript
 module.exports.update = (args, logger) => new Promise((resolve, reject) => {
@@ -208,7 +207,7 @@ module.exports.update = (args, logger) => new Promise((resolve, reject) => {
 			id: response._id,
 			// This is optional if you support versions
                         // The version is the version of the resource and not the FHIR version
-			version: 1
+			resource_version: 1
 		});
 	});
 });
@@ -219,8 +218,8 @@ module.exports.update = (args, logger) => new Promise((resolve, reject) => {
 - **Required:** No
 - **Description:** Delete a FHIR resource.
 - **Return:** `Promise.<object, { code: string, message: string}>`
-- **Routes:** Enables `/:version/[profile_name]/:id` via DELETE
-- **RouteArguments:** Can receive a `version` and an `id`.
+- **Routes:** Enables `/:base/[profile_name]/:id` via DELETE
+- **RouteArguments:** Can receive a `base` and an `id`.
 - **Example:**
 ```javascript
 module.exports.remove = (args, logger) => new Promise((resolve, reject) => {
