@@ -31,6 +31,7 @@ module.exports.count = (args, logger) => new Promise ((resolve, reject) => {
 // This method is for searching
 module.exports.search = (args, logger) => new Promise ((resolve, reject) => {
   // This method needs to return an array of patients
+  // You will need to implement findPatientsWithArgs yourself
   let patients = findPatientsWithArgs(args);
   // Make sure to return an array
   resolve(patients);
@@ -39,6 +40,7 @@ module.exports.search = (args, logger) => new Promise ((resolve, reject) => {
 // This method is for searching by id
 module.exports.searchById = (args, logger) => new Promise ((resolve, reject) => {
   // This method needs to return a single patient
+  // You will need to implement findPatientsWithArgs yourself
   let patient = findPatientById(args.id);
   // Make sure to return an array
   resolve(patient);
