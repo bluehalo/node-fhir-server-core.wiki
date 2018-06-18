@@ -82,3 +82,5 @@ server.listen(3000, () =>
 	server.logger.info('FHIR Server listening on localhost:' + 3000)
 );
 ```
+
+You should be able to visit `localhost:3000/stu3/metadata` and see a conformance statement that says you support the patient profile.
