@@ -13,13 +13,16 @@ Once you have node installed, install node-fhir-server-core.
 ```shell
 ## Install with yarn
 yarn add git+https://github.com/Asymmetrik/node-fhir-server-core.git
+
+## For npm users
+npm install --save git+https://github.com/Asymmetrik/node-fhir-server-core.git
 ```
 
 ### Profile Setup
 
 Now that you have all of your dependencies installed, it's time to start building our server. We'll start by deciding what profiles and interactions to support. For complete documentation on profiles and how they work, please see the [Profile](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profile) wiki.
 
-For the sake of this guide, we are going to only support one profile and we will support only the read interaction for that profile. Let's create a file called `patient.service.js`. The interactions are how people can interact with a profile, essentially the basic CRUD (create, read, update, and delete) operations.
+For the sake of this guide, we are going to only support one profile and we will support only the read interaction for that profile. Let's create a file called `patient.service.js`. The interactions are how people can interact with a profile, essentially the basic CRUD (create, read, update, and delete) operations. Copy the following javascript code to 'patient.service.js' file.
 
 ```javascript
 // Each method must return a promise and will receive a set of sanitized arguments and a logger instance
@@ -53,9 +56,10 @@ module.exports.searchById = (args, logger) => new Promise ((resolve, reject) => 
 
 ### Setting up config and starting the server
 
-Now that you have a profile service ready to go, let's create an app.js file where we can configure and start the server.
+Now that you have a profile service ready to go, let's create an `app.js` file where we can configure and start the server. Copy the following code to `app.js` file.
 
 ```javascript
+let path = require('path');
 const FHIRServer = require('@asymmetrik/node-fhir-server-core');
 const { VERSIONS } = FHIRServer.constants;
 
@@ -70,7 +74,10 @@ const config = {
 			service: path.resolve('./patient.service'),
 			versions: [ VERSIONS.STU3 ]
 		}
-	}
+	},
+        server: {
+                corsOptions: {}
+        }
 };
 
 // Let's create an instance of our server, there are more advanced ways to create the server if you need
@@ -81,6 +88,10 @@ server.logger.info('FHIR Server successfully validated.');
 server.listen(3000, () =>
 	server.logger.info('FHIR Server listening on localhost:' + 3000)
 );
+```
+Start the server:
+```
+node app.js
 ```
 
 You should be able to visit `localhost:3000/stu3/metadata` and see a conformance statement that says you support the patient profile.
