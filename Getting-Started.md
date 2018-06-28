@@ -56,7 +56,7 @@ module.exports.searchById = (args, logger) => new Promise ((resolve, reject) => 
 
 ### Setting up config and starting the server
 
-Now that you have a profile service ready to go, let's create an `app.js` file where we can configure and start the server. Copy the following code to `app.js` file.
+Now that you have a profile service ready to go, let's create an `app.js` file where we can configure and start the server. Copy the following javascript code to `app.js` file.
 
 ```javascript
 let path = require('path');
@@ -71,7 +71,7 @@ const config = {
                 // for all the profiles we support and what the keys are, for the Patient profile it is
                 // patient, so we provide the service we created and the FHIR version we want it available on
 		patient: {
-			service: path.resolve('./patient.service'),
+			service: path.resolve('./patient.service.js'),
 			versions: [ VERSIONS.STU3 ]
 		}
 	},
