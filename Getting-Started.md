@@ -94,4 +94,4 @@ Start the server:
 node app.js
 ```
 
-You should be able to visit `localhost:3000/stu3/metadata` and see a conformance statement that says you support the patient profile.
+You should be able to visit `localhost:3000/3_0_1/metadata` and see a conformance statement that says you support the patient profile.
