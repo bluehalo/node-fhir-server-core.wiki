@@ -2,6 +2,8 @@
 
 The core FHIR server is intended to simplify the process of standing up your own FHIR server. We try to abstract a lot of the security and boilerplate away so all you need to do is setup some basic configurations, and make queries. In this getting started guide, we will walk through installing all the dependencies, configuring the server, adding support for a profile, and querying for your FHIR data.
 
+Here is an example Mongo Server [Asymmetrik Mongo FHIR](https://github.com/Asymmetrik/node-fhir-server-mongo)
+
 ## Creating a server
 
 ### Installation
