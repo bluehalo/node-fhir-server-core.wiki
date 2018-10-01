@@ -29,17 +29,14 @@ For the sake of this guide, we are going to only support one profile and we will
 // The implementations here change depending on your backend, this is where you need to do your queries
 // to retrieve data, for the example, we are going to return json objects to keep things simple.
 
-// This method is required for any profile because the server needs it to generate a conformance statement
-module.exports.count = (args, logger) => new Promise ((resolve, reject) => {
-  // Let's assume we only have one patient currently, this method needs to return a number
-  resolve(1);
-});
-
 // This method is for searching
 module.exports.search = (args, logger) => new Promise ((resolve, reject) => {
+
   // This method needs to return an array of patients
   // You will need to implement findPatientsWithArgs yourself
+  // ** patients must be casted to the Patient resource **
   let patients = findPatientsWithArgs(args);
+
   // Make sure to return an array
   resolve(patients);
 });
@@ -47,9 +44,10 @@ module.exports.search = (args, logger) => new Promise ((resolve, reject) => {
 // This method is for searching by id
 module.exports.searchById = (args, logger) => new Promise ((resolve, reject) => {
   // This method needs to return a single patient
-  // You will need to implement findPatientsWithArgs yourself
+  // You will need to implement findPatientById yourself
+  // ** patients must be casted to the Patient resource **
   let patient = findPatientById(args.id);
-  // Make sure to return an array
+
   resolve(patient);
 });
 ```
