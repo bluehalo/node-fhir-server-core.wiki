@@ -72,7 +72,7 @@ const config = {
                 // patient, so we provide the service we created and the FHIR version we want it available on
 		patient: {
 			service: path.resolve('./patient.service.js'),
-			versions: [ VERSIONS.STU3 ]
+			versions: [ VERSIONS['3_0_1']]
 		}
 	},
         server: {
