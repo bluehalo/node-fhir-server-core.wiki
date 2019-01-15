@@ -6,6 +6,7 @@ The config drives the entire server.  We try to make it easy to adopt this solut
 
 This section of the config drives the authentication and authorization layer of the server.  If you are using SMART on FHIR we provide a [passportjs](http://www.passportjs.org/) strategy and authorization middleware you can use out of the box with just some minor configurations. We also allow you to provide your own custom passport strategy. Both authentication and authorization are disabled by default for development sake. To run them on you just need to provide a few options outlined below.
 
+Please see the [Access Control](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Access-Control) wiki for a step by step guide to enable it in your application or how to add your own custom setup.
 
 #### Server
 This section of the config sets up the [Express](https://expressjs.com/) framework and certain middleware.  You can specify which port your app runs on, the cors options, and ssl support.  For more information, scroll down to the description of each property below.
