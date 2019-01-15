@@ -2,7 +2,10 @@
 The config drives the entire server.  We try to make it easy to adopt this solution by passing in which part of the server you want to use.  There are 3 main sections of the config.  
 
 #### Auth
-This section of the config drives the authentication layer of the server.  If the EHR Authz server provides you with an introspection endpoint, fill that into the Auth section.  The core library comes with a common validator that utilizes the introspection endpoint to validate the token.  If the EHR Authz server does not provide an introspection endpoint, or if the common validator doesn't fit your usecase, you can write your own adaptor and hook that into the server by passing in the PATH of the validator module into the auth.service configuration.
+> NOTE: This section may change slightly as we work on some optional integrations and see what works best for the most use cases.
+
+This section of the config drives the authentication and authorization layer of the server.  If you are using SMART on FHIR we provide a [passportjs](http://www.passportjs.org/) strategy and authorization middleware you can use out of the box with just some minor configurations. We also allow you to provide your own custom passport strategy. Both authentication and authorization are disabled by default for development sake. To run them on you just need to provide a few options outlined below.
+
 
 #### Server
 This section of the config sets up the [Express](https://expressjs.com/) framework and certain middleware.  You can specify which port your app runs on, the cors options, and ssl support.  For more information, scroll down to the description of each property below.
@@ -16,23 +19,12 @@ Here is an example config with all the currently supported options. See descript
 ```javascript
 {
 	auth: {
-		protectedResourceClientId: 'protected-resource-id',
-		protectedResourceClientSecret: 'protected-resource-secret',
-		authorization_endpoint: 'https://sb-auth.smarthealthit.org/authorize',
-		token_endpoint: 'https://sb-auth.smarthealthit.org/token',
-		registration_endpoint: 'https://sb-auth.smarthealthit.org/register',
-		introspection_endpoint: 'https://sb-auth.smarthealthit.org/introspect',
-		issuer: 'https://sb-auth.smarthealthit.org/',
-		resourceServer: 'https://myserver.com/',
-		jwkSet: {
-			keys: [{
-				kty: 'RSA',
-				e: 'AQAB',
-				kid: 'rsa1',
-				alg: 'RS256',
-				n: 'big_string'
-			}]
-		}
+		type: 'auth-type',
+                strategy: {
+                        name: 'bearer',
+                        useSession: false,
+                        service: 'path/to/authentication.service.js'
+                }
 	},
 	server: {
 		port: 3000,
@@ -74,66 +66,38 @@ Here is an example config with all the currently supported options. See descript
 }
 ```
 
-#### `auth.protectedResourceClientId`
+#### `auth.type`
 
 - **Type:** `string`
-- **Description:** The Client ID given to this resource server to authorize the resource server to make calls to the introspection endpoint of the authentication server. This is only required if this resource server is using introspection when verifying a token.
+- **Description:** The type of authentication used. Currently this is only needed to enable SMART authentication. If you want to use SMART authentication, set this value to `smart`. 
 - **Required:** false
 - **Default:** undefined
 
-#### `auth.protectedResourceClientSecret`
-
-- **Type:** `string`
-- **Description:** The Client Secret given to this resource server to authorize the resource server to make calls to the introspection endpoint of the authentication server. This is only required if this resource server is using introspection when verifying a token.
-- **Required:** false
-- **Default:** undefined
-
-#### `auth.authorization_endpoint`
-
-- **Type:** `string`
-- **Description:** The endpoint a client application must use to receive an access code as described by the OAuth2 standard.
-- **Required:** true
-- **Default:** undefined
-
-#### `auth.registration_endpoint`
-
-- **Type:** `string`
-- **Description:** The endpoint a client application must use to register their application with the authentication server.
-- **Required:** false
-- **Default:** undefined
-
-#### `auth.token_endpoint`
-
-- **Type:** `string`
-- **Description:** The endpoint a client application must use to receive an access token as described by the OAuth2 standard.
-- **Required:** true
-- **Default:** undefined
-
-#### `auth.introspection_endpoint`
-
-- **Type:** `string`
-- **Description:** The endpoint the resource server calls to introspect the token as described by RFC 662 OAuth 2.0 Token Introspection. If the authentication server does not support introspection, this is not required.
-- **Required:** false
-- **Default:** undefined
-
-#### `auth.issuer`
-
-- **Type:** `string`
-- **Description:** The name of the authentication server. All access tokens should have an `iss` value set to this value, otherwise they will not pass validation.
-- **Required:** true
-- **Default:** undefined
-
-#### `auth.resourceServer`
-
-- **Type:** `string`
-- **Description:** The URL of this server.  This is also the AUD of the token and is used to verify that the token is generated specifically for this server.
-- **Required:** true
-- **Default:** undefined
-
-#### `auth.jwkSet`
+#### `auth.strategy`
 
 - **Type:** `object`
-- **Description:** A JSON Web Key (JWK) as described by RFC 7517. If there is more than one key, they each must have a key identifier `kid` so that the resource server knows which key to use when verifying a given access token. If you are using a private key to verify the signature, use `secret`.
+- **Description:** A Configuration object for the passport strategy.
+- **Required:** false
+- **Default:** undefined
+
+#### `auth.strategy.name`
+
+- **Type:** `string`
+- **Description:** The name of your strategy.
+- **Required:** false
+- **Default:** undefined
+
+#### `auth.strategy.useSession`
+
+- **Type:** `string`
+- **Description:** Whether or not you want `session` enabled on `passport.authenticate()`.
+- **Required:** false
+- **Default:** undefined
+
+#### `auth.strategy.service`
+
+- **Type:** `string`
+- **Description:** A relative path to a authentication service module. It currently must export a strategy property which is set to a valid [passport strategy](http://www.passportjs.org/packages/).
 - **Required:** false
 - **Default:** undefined
 
