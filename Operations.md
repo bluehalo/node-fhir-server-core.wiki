@@ -12,7 +12,7 @@ const config = {
 			versions: [VERSIONS['3_0_1']],
 			operation: [
 				{
-					name: 'everything,
+					name: 'everything',
 					route: '/$everything',
 					method: 'GET',
                                         reference: 'https://www.hl7.org/fhir/patient-operation-everything.html'
