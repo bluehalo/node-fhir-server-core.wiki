@@ -37,7 +37,7 @@ module.exports.everything = (args, context, logger) => {
       // execute whatever custom operation you want.
       resolve([])
     } catch(err) {
-      reject(err
+      reject(err)
     }
 }
 ```
