@@ -93,7 +93,7 @@ module.exports.everythingById = (args, context, logger) => {
 }
 ```
 
-Navigating in your browser to `/3_0_1/Patient/1/$everything` should trigger the logger info above and return your patient with ID of one.
+Navigating in your browser to `/3_0_1/Patient/1/$everything` should trigger the logger info above and return your patient with ID of `1`.
 
 This should give you a start for making custom operations of any kind.  
 
