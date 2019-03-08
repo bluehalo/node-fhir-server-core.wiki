@@ -2,7 +2,7 @@
 
 You can add $operations to node-fhir-server-core now.  Let's walk through an example of adding `/$everything` operation to our Patient resource.  
 
-First, we will need to define operation in our config.
+First, we will need to define an operation in our config.
 
 ```js
 const config = {
