@@ -27,7 +27,7 @@ If we FHIR up our server (GET IT? FHIR UP!?), we should get an error that tells 
 
 `019-03-08T14:23:43.220Z - error:  message=Must include a function for patient with name everything that you specified in your configuration file.`
 
-In our patient.js file, just like our other routes, we will had a method for everything.
+In our patient.js file, just like our other routes, we will add a method for everything.
 
 ```js
 module.exports.everything = (args, context, logger) => {
