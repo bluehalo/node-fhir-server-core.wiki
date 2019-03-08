@@ -88,7 +88,7 @@ module.exports.everythingById = (args, context, logger) => {
       // execute whatever custom operation you want to get patient by id.
       resolve({resourceType: 'Patient', id: 1})
     } catch(err) {
-      reject(err
+      reject(err)
     }
 }
 ```
