@@ -81,8 +81,21 @@ If we restart the server we should see an error telling us to make a function ca
 
 Back in our `patient.js`
 
-
 ```js
+module.exports.everythingById = (args, context, logger) => {
+  logger.info(`Running Patient /:id/$everything`)
+  return new Promise((resolve, reject) => {
+    try { 
+      // execute whatever custom operation you want to get patient by id.
+      resolve({resourceType: 'Patient', id: 1})
+    } catch(err) {
+      reject(err
+    }
+}
+```
 
+Navigating in your browser to `/3_0_1/Patient/1/$everything` should trigger the logger info above and return your patient with ID of one.
+
+This should give you a start for making custom operations of any kind.  
 
 
