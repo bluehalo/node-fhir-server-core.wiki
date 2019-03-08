@@ -42,7 +42,7 @@ module.exports.everything = (args, context, logger) => {
 }
 ```
 
-Restarting your server and hitting /3_0_1/Patient/$everything, your logger should generate the message above, and your should return an empty array.
+Restarting your server and navigating your browser to `/3_0_1/Patient/$everything`, your logger should generate the message above, and your should return an empty array.
 
 Now let's say you want to have a custom operation by Id.  Fear not, let's light a fhir under your keyboard and get to work.
 
