@@ -1,6 +1,6 @@
 ### Adding Custom Operations
 
-You can add $operations to node-fhir-server-core now.  Let's walk through an example of adding /$everything operation to our Patient resource.  
+You can add $operations to node-fhir-server-core now.  Let's walk through an example of adding `/$everything` operation to our Patient resource.  
 
 First, we will need to define operation in our config.
 
