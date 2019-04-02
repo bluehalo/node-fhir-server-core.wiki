@@ -1,6 +1,6 @@
 ### Welcome to the Asymmetrik FHIR Server Core Wiki
 
-This wiki contains development information for the core FHIR server. You will find documentation on topics including standing up a minimal development server, best practices for a production system, tips for handling authentication, and more. If you discover anything is missing from this Wiki or are having trouble with setting up a server, please open an [issue](https://github.com/Asymmetrik/node-fhir-server-core/issues) and add the *question* label.
+This wiki contains development information for the core FHIR server. You will find documentation on topics including standing up a minimal development server, best practices for a production system, tips for handling authentication, and more. If you discover anything is missing from this Wiki or are having trouble with setting up a server, please create a question on [StackOverflow](https://stackoverflow.com/) with the tag `node-fhir-server-core` or `javascript-fhir`. Our team is subscribed to these tags and prefer questions to be asked there since they will be easier for others to benefit from.
 
 * Please see the [getting started guide](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Getting-Started) for installation and basic setup.
 * View the full server [configuration](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Configuration) for all options you can provide to the core FHIR server.
