@@ -214,4 +214,4 @@ const fhirConfig = {
 ```
 
 #### `profiles[key]`
-All profiles configurations are defined in the profiles section, [https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profiles#profile-configuration](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profiles#profile-configuration). There are also examples of them in the [Getting Started](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profiles#getting-started) section of the Profiles wiki page.
+All profiles configurations are defined in the profile section, [Profile](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profile). There are also examples of them in the [Getting Started](https://github.com/Asymmetrik/node-fhir-server-core/wiki/Profiles#getting-started) section of the Profiles wiki page.
