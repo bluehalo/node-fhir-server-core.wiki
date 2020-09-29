@@ -31,6 +31,13 @@ Profiles have the following configuration options:
 - **Required:** `No`
 - **Default:** `none`
 
+#### `baseUrls`
+
+- **Type:** `Array<string>`
+- **Description:** *experimental*. Set the desired base URL for this service to override the convention of `/<fhir-version>/<resource>`
+- **Required:** `No`
+- **Default:** `none`
+
 ## Profile(s) Interface
 
 Each profile has a predefined set of methods it can implement. If you do not want to support a particular interaction, for example, delete, then just don't implement the remove method. Each method you implement must return a promise and will receive the following three arguments (see sample code below):
